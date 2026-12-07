@@ -38,3 +38,40 @@ AnnaPath is a comprehensive web platform designed to combat hunger, eliminate fo
 - **Email Service**: Python `smtplib` with HTML template rendering and database delivery logging
 
 ---
+## 📦 Getting Started
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Nisargpatel-03/AnnaPath.git
+cd AnnaPath
+```
+
+### 2. Create and Activate Virtual Environment
+```bash
+python -m venv .venv
+
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+
+# Linux / macOS
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Initialize Database
+```bash
+python database.py
+```
+
+### 5. Run the Application
+```bash
+python app.py
+```
+Open your browser and navigate to `http://127.0.0.1:5000`.
+
+---
+

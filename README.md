@@ -75,3 +75,21 @@ Open your browser and navigate to `http://127.0.0.1:5000`.
 
 ---
 
+## ⚙️ Configuration
+
+Application settings can be configured in `config.py` or via environment variables:
+
+| Variable | Description | Default |
+|---|---|---|
+| `SECRET_KEY` | Flask session secret key | `annapath_secret_key` |
+| `DATABASE` | SQLite database file path | `food.db` |
+| `SMTP_SERVER` | SMTP host for email notifications | `smtp.gmail.com` |
+| `SMTP_PORT` | SMTP port | `587` |
+| `SMTP_USERNAME` | SMTP account email | Configured in `config.py` |
+| `SMTP_PASSWORD` | App-specific password | Configured in `config.py` |
+| `SENDER_EMAIL` | Sender address shown on emails | Configured in `config.py` |
+
+---
+
+## 📄 License
+This project is licensed under the MIT License.

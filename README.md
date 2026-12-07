@@ -1,2 +1,5 @@
-# AnnaPath
-AnnaPath is a food donation and management platform that connects food donors with people in need. It helps reduce food waste by allowing donors to share surplus food and receivers to browse and request available food. Volunteers can accept pickup requests and deliver food to those who need it.
+# AnnaPath &bull; Food Sharing & Rescue Network
+
+AnnaPath is a comprehensive web platform designed to combat hunger, eliminate food waste, and connect surplus meals from donors to individuals, families, and community shelters through a volunteer-driven delivery network.
+
+---

@@ -28,3 +28,13 @@ AnnaPath is a comprehensive web platform designed to combat hunger, eliminate fo
 - Built-in SQLite database inspector to query and view all database tables directly.
 
 ---
+
+## 🚀 Tech Stack
+
+- **Backend**: Python 3, Flask, Werkzeug, Jinja2
+- **Database**: SQLite3 (`food.db`) with automatic self-healing schema migration
+- **Frontend**: HTML5, CSS3 (Modern SaaS Design System), Bootstrap 5, Bootstrap Icons
+- **Mapping & Location**: HTML5 Geolocation API, OpenStreetMap Nominatim reverse geocoding, Google Maps Navigation
+- **Email Service**: Python `smtplib` with HTML template rendering and database delivery logging
+
+---

@@ -1,0 +1,214 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-4 mb-5">
+
+    <!-- Role Header Banner -->
+    <div class="portal-hero shadow-sm d-flex flex-wrap justify-content-between align-items-center" style="background: linear-gradient(135deg, #1976D2 0%, #0D47A1 100%);">
+        <div>
+            <h1 class="display-6 fw-bold mb-1">Receiver Portal</h1>
+            <p class="mb-0 opacity-75">Browse live inventory stock, request fresh meals, and track delivery progress in real-time.</p>
+        </div>
+        <div class="mt-3 mt-md-0 d-flex gap-2">
+            <a href="/food_list" class="btn btn-warning btn-lg fw-bold shadow-sm text-dark">
+                Browse Full Food List &rarr;
+            </a>
+        </div>
+    </div>
+
+    <!-- Live Food Inventory Grid (Only Picked Up & Available Stock) -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="text-primary m-0 fw-bold">Live Food Inventory in Stock</h3>
+            <p class="text-muted mb-0 small">Freshly picked up by volunteers and ready for immediate claiming.</p>
+        </div>
+        <span class="badge bg-success fs-6 px-3 py-2 rounded-pill">
+            {{ foods|length }} Available in Inventory
+        </span>
+    </div>
+
+    <div class="row g-4 mb-5">
+        {% if foods %}
+            {% for item in foods %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+                    {% if item['image'] %}
+                        <img src="{{ url_for('static', filename='images/' ~ item['image']) }}" 
+                             class="card-img-top object-fit-cover" 
+                             alt="{{ item['food_name'] }}" 
+                             style="height: 220px; width: 100%;"
+                             onerror="this.onerror=null; this.src='/static/images/logo.png';">
+                    {% else %}
+                        <div class="card-img-top bg-success-subtle d-flex align-items-center justify-content-center text-success" 
+                             style="height: 200px; width: 100%; font-size: 3rem;">
+                            <i class="bi bi-basket2"></i>
+                        </div>
+                    {% endif %}
+                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
+                            <span class="badge bg-dark fw-bold">#{{ item['food_code'] }}</span>
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold">
+                                <i class="bi bi-tag-fill me-1"></i>{{ item['category'] or 'Cooked Meals' }}
+                            </span>
+                            <span class="badge bg-success-subtle text-success">
+                                {% if item['food_type'] == 'Donate' %}Free Donation{% else %}₹{{ item['price'] }}{% endif %}
+                            </span>
+                        </div>
+                        <h4 class="fw-bold text-dark mb-1">{{ item['food_name'] }}</h4>
+                        <div class="small text-muted mb-3 mt-auto">
+                            <div class="mb-1"><i class="bi bi-person text-secondary me-2"></i><b>Donor:</b> {{ item['seller_name'] }}</div>
+                            <div class="mb-1">
+                                <i class="bi bi-geo-alt text-secondary me-2"></i><b>Location:</b> 
+                                <span class="text-truncate d-inline-block align-bottom" style="max-width: 200px;" title="{{ item['location'] }}">{{ item['location'] }}</span>
+                                {% if item['latitude'] and item['longitude'] %}
+                                    <a href="https://www.google.com/maps/search/?api=1&query={{ item['latitude'] }},{{ item['longitude'] }}" target="_blank" class="badge bg-light text-primary border text-decoration-none ms-1" title="View map"><i class="bi bi-map"></i></a>
+                                {% endif %}
+                            </div>
+                            {% if item['expiry_date'] %}
+                            <div class="mb-1 text-danger fw-semibold">
+                                <i class="bi bi-clock-history me-2"></i><b>Best Before:</b> {{ item['expiry_date']|replace('T', ' ') }}
+                            </div>
+                            {% endif %}
+                            <div class="mb-1"><i class="bi bi-box-seam text-secondary me-2"></i><b>Live Stock:</b> <span class="text-success fw-bold">{{ item['available_quantity'] }} {{ item['unit'] }}</span></div>
+                        </div>
+
+                        <a href="/request_food?food_id={{ item['id'] }}" class="btn btn-primary fw-bold shadow-sm">
+                            Request This Food &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="card p-4 text-center bg-light border-0 rounded-4">
+                    <p class="text-muted m-0">No food currently available in live inventory. Check back soon or submit a custom request below!</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+
+    <!-- Active Requests & Delivery Status Table -->
+    <div class="card shadow-sm border-0 mb-5 rounded-4 overflow-hidden">
+        <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <h4 class="mb-0 text-primary fw-bold"><i class="bi bi-card-checklist me-2"></i>Your Food Requests & Live Deliveries</h4>
+                <p class="text-muted small mb-0">Track delivery status and reach your assigned volunteer directly once accepted.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="/tracking" class="btn btn-sm btn-outline-primary fw-semibold">
+                    <i class="bi bi-compass me-1"></i> Live Tracker View
+                </a>
+                <a href="/request_food" class="btn btn-sm btn-primary fw-semibold">
+                    + Request Food
+                </a>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Request ID</th>
+                            <th>Food Requested</th>
+                            <th>Quantity</th>
+                            <th>Requested At</th>
+                            <th>Delivery Address</th>
+                            <th>Delivery Status</th>
+                            <th>Assigned Volunteer & Contact</th>
+                            <th class="text-end pe-4">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if requests %}
+                            {% for req in requests %}
+                            <tr>
+                                <td class="ps-4">
+                                    <span class="badge bg-dark fw-bold">#REQ-{{ 1000 + req['id'] }}</span>
+                                </td>
+                                <td>
+                                    <b class="text-dark">{{ req['food_name'] or 'Assorted Food' }}</b>
+                                    {% if req['food_code'] %}
+                                        <div><span class="badge bg-secondary-subtle text-secondary small">#{{ req['food_code'] }}</span></div>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge bg-primary-subtle text-primary fw-bold">{{ req['quantity'] or '1' }}</span>
+                                </td>
+                                <td>
+                                    <small class="text-muted">{{ req['created_at'] or 'Recently' }}</small>
+                                </td>
+                                <td>
+                                    <div class="text-truncate" style="max-width: 220px;" title="{{ req['address'] }}">{{ req['address'] or 'N/A' }}</div>
+                                </td>
+                                <td>
+                                    {% if req['status'] == 'Delivered' %}
+                                        <span class="badge bg-success text-white px-3 py-2 fs-6 rounded-pill">
+                                            <i class="bi bi-check-circle-fill me-1"></i> Delivered
+                                        </span>
+                                    {% elif req['status'] in ['Food Picked Up', 'Picked Up'] %}
+                                        <span class="badge bg-primary text-white px-3 py-2 fs-6 rounded-pill">
+                                            <i class="bi bi-truck me-1"></i> On Route
+                                        </span>
+                                    {% elif req['status'] == 'Accepted' %}
+                                        <span class="badge bg-info text-dark px-3 py-2 fs-6 rounded-pill">
+                                            <i class="bi bi-person-check-fill me-1"></i> Accepted
+                                        </span>
+                                    {% elif req['status'] in ['Rejected', 'Cancelled'] %}
+                                        <span class="badge bg-danger text-white px-3 py-2 fs-6 rounded-pill">
+                                            <i class="bi bi-x-circle-fill me-1"></i> {{ req['status'] }}
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-warning text-dark px-3 py-2 fs-6 rounded-pill">
+                                            <i class="bi bi-clock-history me-1"></i> Pending
+                                        </span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if req['status'] in ['Accepted', 'Food Picked Up', 'Picked Up', 'Delivered'] and req['volunteer_name'] %}
+                                        <div class="d-flex flex-column gap-1">
+                                            <span class="fw-bold text-dark"><i class="bi bi-person-badge text-primary me-1"></i>{{ req['volunteer_name'] }}</span>
+                                            {% if req['volunteer_phone'] %}
+                                                <div class="d-flex align-items-center gap-1 flex-wrap mt-1">
+                                                    <a href="tel:{{ req['volunteer_phone'] }}" class="btn btn-sm btn-outline-success py-0 px-2 fw-bold text-decoration-none shadow-sm" title="Call volunteer directly">
+                                                        <i class="bi bi-telephone-fill me-1"></i>{{ req['volunteer_phone'] }}
+                                                    </a>
+                                                    <a href="https://wa.me/{{ req['volunteer_phone'] }}" target="_blank" class="btn btn-sm btn-outline-primary py-0 px-2 fw-semibold shadow-sm" title="Message on WhatsApp">
+                                                        <i class="bi bi-whatsapp"></i>
+                                                    </a>
+                                                </div>
+                                            {% else %}
+                                                <small class="text-muted">Contact via team</small>
+                                            {% endif %}
+                                        </div>
+                                    {% else %}
+                                        <span class="badge bg-light text-muted border py-2 px-2">
+                                            <i class="bi bi-hourglass-split me-1 text-warning"></i> Volunteer not yet assigned
+                                        </span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a href="/tracking" class="btn btn-sm btn-outline-primary fw-semibold shadow-sm">
+                                        <i class="bi bi-geo-alt-fill me-1"></i> Track
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center py-5 text-muted">
+                                    <i class="bi bi-inbox fs-2 d-block mb-2 text-secondary opacity-50"></i>
+                                    No food requests placed yet. Browse the available food above and click <b>Request This Food</b>!
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

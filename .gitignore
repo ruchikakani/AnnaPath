@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Database backups & local files
+*.bak
+*.pre_cleanup_bak
+*.db-journal
+
+# Secrets & Firebase service accounts
+firebase-adminsdk.json
+firebase-debug.log
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

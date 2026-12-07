@@ -3,3 +3,28 @@
 AnnaPath is a comprehensive web platform designed to combat hunger, eliminate food waste, and connect surplus meals from donors to individuals, families, and community shelters through a volunteer-driven delivery network.
 
 ---
+## 🌟 Core Features
+
+### 1. 🍲 Food Donor Portal
+- List surplus food from households, restaurants, caterers, and events.
+- Specify quantity, units, pickup location, food type (free donation or discounted), and photos.
+- One-click device GPS location detection with interactive Google Maps navigation.
+- Real-time status tracking (*Pending Pickup* &rarr; *Active Pickup* &rarr; *Complete Pickup*).
+
+### 2. 👥 Food Receiver Portal
+- Live inventory catalog of available meals verified and collected by volunteers.
+- Real-time stock claiming: inventory automatically updates and prevents over-claiming.
+- Delivery request tracking with an interactive 4-stage visual progress tracker and live polling.
+
+### 3. 🚴 Volunteer Partner Portal
+- Volunteer onboarding with administrator verification.
+- **Donor Pickup Fleet**: Accept pickup assignments, navigate to donor locations, and complete collections.
+- **Receiver Delivery Fleet**: Claim requests, collect food, and mark orders as delivered.
+
+### 4. 🛠️ Platform Admin Panel
+- Real-time analytics: total users, live in-stock units, claimed portions, and pending requests.
+- Volunteer approval workflow with automatic confirmation email dispatch via SMTP.
+- Centralized inventory management: adjust live stock, edit food details, update pickup statuses.
+- Built-in SQLite database inspector to query and view all database tables directly.
+
+---
